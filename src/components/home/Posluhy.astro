@@ -1,0 +1,31 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import { phones, emails } from "../../data";
+// C-032, C-033, C-008
+const scope = ["Технічне консультування", "Проєктні роботи", "Архітектурне та будівельне проєктування", "Конструювання несучих конструкцій", "Проєктування інженерних мереж", "Будівельно-монтажні, демонтажні та земляні роботи", "Інженерні комунікації", "Реставраційні роботи"];
+const other = ["Благоустрій території", "Демонтаж будівель і споруд", "Фасади та утеплення", "Гравій і піщано-гравійні суміші"];
+const steps = ["Заявка та оцінка", "Проєктування та кошторис", "Будівельні роботи", "Здача в експлуатацію"];
+---
+<Section id="posluhy" class="jobs" rec="R-006" labelledby="posluhy-t">
+  <div class="container">
+    <div class="jobs__grid">
+      <div class="jobs__main">
+        <h2 id="posluhy-t">Генпідряд: від проєкту до здачі в експлуатацію</h2>
+        <ul class="scope">{scope.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="jobs__side">
+        <h3>Окремі роботи</h3>
+        <ul>{other.map((s) => <li><FutureLink>{s}</FutureLink></li>)}</ul>
+      </div>
+    </div>
+    <ol class="route" aria-label="Порядок співпраці">
+      {steps.map((s, i) => <li>{i > 0 && <svg class="route__arrow" viewBox="0 0 40 12" width="40" height="12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>}<span>{s}</span></li>)}
+    </ol>
+    <div class="jobs__call">
+      <a class="call-line call-line--big" href={`tel:${phones.office.tel}`}><span>Офіс, будівельні роботи</span> <b>{phones.office.text}</b></a>
+      <a class="link" href={`mailto:${emails.office}`}>{emails.office}</a>
+      <p>Працюємо й на замовлення: будинок у&nbsp;Жовкві для ТОВ&nbsp;«Сонцебуд».</p>
+    </div>
+  </div>
+</Section>

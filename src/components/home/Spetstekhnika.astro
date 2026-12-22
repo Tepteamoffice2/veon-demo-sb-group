@@ -1,0 +1,14 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import { phones } from "../../data";
+---
+<Section id="spetstekhnika" class="fleet" rec="R-006" labelledby="spets-t">
+  <div class="ledge" data-reveal aria-hidden="true"></div>
+  <div class="container fleet__in">
+    <h2 id="spets-t">Оренда спецтехніки</h2>
+    <p class="fleet__note">Окремий номер для оренди: назвіть роботу, місце й&nbsp;потрібні дати.</p>
+    <a class="fleet__phone" href={`tel:${phones.machines.tel}`} aria-label={`Оренда спецтехніки, ${phones.machines.text}`}>{phones.machines.text}</a>
+    <FutureLink>Перелік техніки</FutureLink>
+  </div>
+</Section>

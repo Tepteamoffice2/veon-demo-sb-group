@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import vyh from "../../assets/vyhovskoho.jpg";
+import eur from "../../assets/europa.webp";
+import lake from "../../assets/lakepark.webp";
+import zho from "../../assets/zhovkva.webp";
+import lyp from "../../assets/lypova.webp";
+import loft from "../../assets/loft47.jpg";
+import bri from "../../assets/briukhsel.webp";
+// C-005…C-012; unconfirmed data is left out, not dashed
+const items = [
+  { t: "Виговського, 29", s: "Львів", d: "11 поверхів, 60 квартир, 2021", img: vyh, pos: "58% 50%", alt: "Візуалізація: будинок на вул. Виговського, 29 у Львові серед дерев" },
+  { t: "Сахарова, 18", s: "«Європа», Івано-Франківськ", d: "6 поверхів, 48 квартир", img: eur, pos: "50% 50%", alt: "Візуалізація: фасад будинку «Європа» в Івано-Франківську" },
+  { t: "Тернопільська, 8в", s: "LakePark, Львів", d: "32 квартири, комерційні приміщення", img: lake, pos: "45% 50%", alt: "Візуалізація: будинок LakePark у Львові зі склінням балконів" },
+  { t: "Хмельницького, 35", s: "Жовква", d: "5–6 поверхів, на замовлення ТОВ «Сонцебуд»", img: zho, pos: "40% 50%", alt: "Візуалізація: багатоквартирний будинок у Жовкві" },
+  { t: "Липова Алея, 13", s: "Львів", d: "", img: lyp, pos: "50% 50%", alt: "Візуалізація: будинки на Липовій Алеї у Львові, вигляд згори" },
+  { t: "Perfect Loft 47", s: "Львів", d: "", img: loft, pos: "50% 50%", alt: "Візуалізація: цегляний фасад Perfect Loft 47" },
+  { t: "Брюхсель", s: "Брюховичі", d: "котеджний комплекс", img: bri, pos: "35% 50%", alt: "Візуалізація: котеджі комплексу «Брюхсель» із дерев'яними балконами" },
+];
+---
+<Section id="obiekty" class="works" rec="R-005" labelledby="obiekty-t">
+  <div class="container">
+    <h2 id="obiekty-t">Наші об'єкти: від Львова до Івано-Франківська</h2>
+    <ul class="index" data-index>
+      {items.map((o, i) => (
+        <li class:list={["index__row", i < 2 && "is-open"]}>
+          <button type="button" aria-expanded={i < 2 ? "true" : "false"} aria-controls={`o-${i}`}>
+            <b>{o.t}</b>
+            <span class="index__meta"><span>{o.s}</span>{o.d && <span>{o.d}</span>}</span>
+          </button>
+          <figure class="index__pic" id={`o-${i}`}>
+            <div class="index__win"><Image src={o.img} alt={o.alt} widths={[390, 620, Math.min(1200, o.img.width)]} sizes="(min-width: 1120px) 620px, 100vw" quality={78} style={`object-position:${o.pos}`} /></div>
+            <figcaption>{o.t}, візуалізація</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <div class="works__foot">
+      <a class="link" href="#budynky">Порівняти будинки</a>
+      <FutureLink>Усі об'єкти</FutureLink>
+    </div>
+  </div>
+</Section>

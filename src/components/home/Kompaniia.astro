@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import gravel from "../../assets/gravel-line.webp";
+// C-017, in the company's own voice
+const base = ["Машини та механізми", "Автотранспорт і спецтехніка", "Арматурний цех", "Ремонтна база та склади"];
+---
+<Section id="kompaniia" class="firm on-dark" rec="R-009" labelledby="firm-t">
+  <div class="ledge" data-reveal aria-hidden="true"></div>
+  <div class="container firm__grid">
+    <h2 id="firm-t">Власна техніка, арматурний цех, ремонтна база і&nbsp;склади</h2>
+    <div class="firm__list">
+      <ul>{base.map((b) => <li>{b}</li>)}</ul>
+      <div class="firm__links">
+        <a class="link" href="#kontakty">Зв'язатися з компанією</a>
+        <FutureLink>Про компанію</FutureLink>
+      </div>
+    </div>
+    <figure class="firm__pic">
+      <Image src={gravel} alt="Конвеєрна лінія для гравію просто неба, синє небо й купи гравію" widths={[390, 600, 768]} sizes="(min-width: 1120px) 600px, 100vw" quality={82} />
+      <figcaption>Видобуток гравію — одна з&nbsp;послуг компанії.</figcaption>
+    </figure>
+  </div>
+</Section>

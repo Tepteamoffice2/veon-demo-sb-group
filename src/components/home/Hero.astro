@@ -1,0 +1,35 @@
+---
+import { getImage } from "astro:assets";
+import Section from "../Section.astro";
+import wide from "../../assets/hero-porshna.jpg";
+import tall from "../../assets/hero-porshna-mobile.webp";
+import { phones } from "../../data";
+const d = await getImage({ src: wide, widths: [1155, 1440, 1820], format: "webp", quality: 80 });
+const m = await getImage({ src: tall, widths: [390, 560, 710], format: "webp", quality: 74 });
+---
+<Section id="hero" class="hero" rec="R-001,R-008">
+  <picture class="hero__pic">
+    <source media="(max-width: 639px)" srcset={m.srcSet.attribute} sizes="100vw" width="710" height="1214" />
+    <img src={d.src} srcset={d.srcSet.attribute} sizes="(min-width: 1820px) 1820px, (min-width: 1155px) 100vw, 1155px"
+      width="1820" height="1214" fetchpriority="high" decoding="async"
+      alt="Візуалізація: світлі будинки Blooming Garden у Поршні з терасами, живоплотом і садом" />
+  </picture>
+  <div class="hero__head">
+    <h1 data-rec="R-102"><span class="hero__line">Будинки <span class="nowrap">SB Group</span></span> <span class="hero__line">під Львовом</span></h1>
+  </div>
+  <div class="steps">
+    <div class="step step--call">
+      <p>Котеджні містечка Blooming Garden: 17&nbsp;будинків у&nbsp;Поршні та&nbsp;6&nbsp;у&nbsp;Малечковичах</p>
+      <a class="call-btn" href={`tel:${phones.house.tel}`} data-rec="R-002">
+        <span>Зателефонувати щодо будинку <span class="step__num-in">{phones.house.text}</span></span>
+      </a>
+      <p class="step__num">{phones.house.text}</p>
+    </div>
+    <a class="step step--compare" href="#budynky">
+      <strong>Порівняти локації</strong>
+      <span class="step__sub">Поршна і Малечковичі поруч</span>
+    </a>
+    <a class="step step--works" href="#posluhy"><span>Потрібен підрядник або&nbsp;техніка?</span></a>
+    <p class="hero__tag">Візуалізація, Поршна</p>
+  </div>
+</Section>

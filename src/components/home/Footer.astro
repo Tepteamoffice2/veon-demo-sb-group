@@ -1,0 +1,18 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "../FutureLink.astro";
+import logo from "../../assets/logo-white.webp";
+import { nav, socials } from "../../data";
+---
+<footer class="foot on-dark">
+  <div class="container foot__row">
+    <a class="foot__logo" href="#hero" aria-label="SB Group, на початок сторінки"><Image src={logo} alt="" width={143} height={160} /></a>
+    <nav aria-label="Навігація внизу сторінки"><ul class="foot__nav">{nav.map(([t, h]) => <li><a class="foot__a" href={h}>{t}</a></li>)}</ul></nav>
+    <ul class="foot__soc" aria-label="Соціальні мережі">{socials.map(([t, h]) => <li><a class="foot__a" href={h} target="_blank" rel="noopener">{t}</a></li>)}</ul>
+    <ul class="foot__legal">
+      <li><FutureLink>Політика конфіденційності</FutureLink></li>
+      <li><FutureLink>Умови використання</FutureLink></li>
+    </ul>
+    <p class="foot__copy">© 2026 SB Group</p>
+  </div>
+</footer>

@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+import logo from "../../assets/logo-green.webp";
+import { nav, phones } from "../../data";
+---
+<header class="top" data-top>
+  <div class="container top__row">
+    <a class="top__logo" href="#hero" aria-label="SB Group, на початок сторінки">
+      <Image src={logo} alt="" width={100} height={112} loading="eager" />
+    </a>
+    <nav class="top__nav" aria-label="Головна навігація">
+      <ul>{nav.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+    </nav>
+    <a class="top__office" href={`tel:${phones.office.tel}`}>Офіс <span>{phones.office.text}</span></a>
+    <details class="menu" data-menu>
+      <summary>Меню</summary>
+      <div class="menu__sheet">
+        <nav aria-label="Меню">
+          <ul class="menu__nav">{nav.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+        </nav>
+        <ul class="menu__phones">
+          <li><a href={`tel:${phones.house.tel}`}><span>Будинки Blooming Garden</span> {phones.house.text}</a></li>
+          <li><a href={`tel:${phones.office.tel}`}><span>Офіс, будівельні роботи</span> {phones.office.text}</a></li>
+          <li><a href={`tel:${phones.machines.tel}`}><span>Оренда спецтехніки</span> {phones.machines.text}</a></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</header>

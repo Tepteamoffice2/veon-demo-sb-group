@@ -1,0 +1,97 @@
+---
+import { Image } from "astro:assets";
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import porshna from "../../assets/porshna.jpg";
+import malech from "../../assets/malechkovychi.webp";
+import p0 from "../../assets/porshna-floor-0.jpg";
+import p1 from "../../assets/porshna-floor-1.jpg";
+import p2 from "../../assets/porshna-floor-2.jpg";
+import b1 from "../../assets/bigbloom-floor-1.webp";
+import b2 from "../../assets/bigbloom-floor-2.webp";
+import { phones } from "../../data";
+
+// C-001, C-003
+const places = [
+  { key: "p", name: "Поршна", about: "Поршну", call: "щодо Поршни", count: "17", unit: "будинків", img: porshna, sizes: "(min-width: 700px) 600px, 100vw", widths: [400, 600],
+    alt: "Візуалізація: триповерхові будинки в Поршні з балконами на схилі",
+    rows: [["Площа будинку", "116 м²"], ["Стан", "чорновий ремонт"], ["Ділянка", "1,55–3 сотки"], ["Статус", "будується"]] },
+  { key: "m", name: "Малечковичі", about: "Малечковичі", call: "щодо Малечковичів", count: "6", unit: "будинків", img: malech, sizes: "(min-width: 1120px) 540px, (min-width: 700px) 420px, 100vw", widths: [390, 540, 710],
+    alt: "Візуалізація: білий будинок у Малечковичах з терасою, автомобілем і живоплотом",
+    rows: [["Площа будинку", "165–255 м²"], ["Стан", "чорновий ремонт"]] },
+];
+// C-030, C-031
+const houses = [
+  { key: "p", name: "Поршна", caption: "Візуалізація: три сусідні будинки", w: 600, floors: [
+    { n: "2", short: "Спальні", img: p2, rooms: ["Три спальні", "Санвузли", "Дві тераси"], note: "Зверху експлуатований рівний дах." },
+    { n: "1", short: "Кухня, вітальня", img: p1, rooms: ["Кухня", "Вітальня", "Дві тераси", "Санвузол"] },
+    { n: "0", short: "Гараж", img: p0, rooms: ["Гараж", "Господарська зона з прямим входом"] },
+  ] },
+  { key: "m", name: "Малечковичі", caption: "Візуалізація: котедж Big Bloom, один із трьох типів", w: 720, floors: [
+    { n: "2", short: "Спальні", img: b2, rooms: ["Три спальні", "Два санвузли", "Дві тераси"] },
+    { n: "1", short: "Кухня, гараж", img: b1, rooms: ["Кухня-студія", "Вітальня", "Гараж", "Санвузол", "Тераса", "Зона барбекю"], note: "Під цим поверхом є підвал." },
+  ] },
+];
+---
+<Section id="budynky" class="homes" labelledby="budynky-t">
+  <div class="container cmp" data-rec="R-003" data-place="p">
+    <h2 id="budynky-t">Поршна чи Малечковичі: порівняйте два містечка</h2>
+    <div class="seg cmp__seg" role="group" aria-label="Містечко">
+      {places.map((p, i) => <button type="button" data-place-btn={p.key} aria-pressed={i === 0 ? "true" : "false"}>{p.name}</button>)}
+    </div>
+    {places.map((p) => (
+      <article class={`loc loc--${p.key}`}>
+        <figure class="loc__pic">
+          <Image src={p.img} alt={p.alt} widths={p.widths} sizes={p.sizes} quality={82} />
+          <figcaption>Візуалізація</figcaption>
+        </figure>
+        <div class="loc__info">
+          <h3>{p.name}</h3>
+          <p class="loc__count"><b>{p.count}</b> {p.unit}</p>
+          <dl>{p.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <a class="call-line" href={`tel:${phones.house.tel}`}><span>Зателефонувати {p.call}</span> <b>{phones.house.text}</b></a>
+          <p class="loc__note">Ціну та вільні будинки уточнюйте у&nbsp;відділі продажу.</p>
+          <FutureLink>Докладніше про {p.about}</FutureLink>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="container plans" data-rec="R-004">
+    <div class="plans__head">
+      <h3>Що на кожному поверсі</h3>
+      <div class="seg" role="tablist" aria-label="Містечко" data-tabs="house">
+        {houses.map((h, i) => <button type="button" role="tab" id={`t-${h.key}`} aria-controls={`h-${h.key}`} data-key={h.key} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{h.name}</button>)}
+      </div>
+    </div>
+    {houses.map((h, i) => (
+      <div class:list={["house", `house--${h.key}`, i === 0 && "is-on"]} id={`h-${h.key}`} data-house={h.key} role="tabpanel" aria-labelledby={`t-${h.key}`}>
+        <p class="house__name">{h.name}</p>
+        <div class="house__stack">
+          <div class="floors" role="tablist" aria-label={`Поверхи, ${h.name}`} data-tabs="floor">
+            {h.floors.map((f, k) => (
+              <button type="button" role="tab" id={`t-${h.key}${f.n}`} aria-controls={`f-${h.key}${f.n}`} data-key={f.n} aria-selected={k === 0 ? "true" : "false"} tabindex={k === 0 ? 0 : -1}>
+                <b>{f.n}<span class="visually-hidden"> поверх</span></b> <span>{f.short}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="stage">
+          {h.floors.map((f, k) => (
+            <div class:list={["level", k === 0 && "is-on"]} id={`f-${h.key}${f.n}`} data-level={f.n} role="tabpanel" aria-labelledby={`t-${h.key}${f.n}`}>
+              <figure style={`--w:${h.w}px`}>
+                <div class="level__pic"><Image src={f.img} alt={`${h.name}, план: ${f.n} поверх, візуалізація`} widths={h.w === 600 ? [400, 600] : [390, 720, 1440]} sizes={`(min-width: 760px) ${h.w}px, 100vw`} quality={80} /></div>
+                <figcaption>{h.caption}</figcaption>
+              </figure>
+              <div class="level__text">
+                <h4>{f.n} поверх</h4>
+                <ul>{f.rooms.map((r) => <li>{r}</li>)}</ul>
+                {f.note && <p>{f.note}</p>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</Section>

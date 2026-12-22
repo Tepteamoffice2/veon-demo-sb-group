@@ -1,0 +1,49 @@
+---
+import Section from "../Section.astro";
+import FutureLink from "../FutureLink.astro";
+import { phones, emails, mapUrl } from "../../data";
+const ways = [
+  { key: "h", tab: "Будинок", who: "Відділ продажу Blooming Garden", phone: phones.house, more: [["Загальний відділ продажу", phones.sales.text, `tel:${phones.sales.tel}`], ["Пошта відділу продажу", emails.sales, `mailto:${emails.sales}`]] },
+  { key: "w", tab: "Будівельні роботи", who: "Офіс", phone: phones.office, more: [["Пошта офісу", emails.office, `mailto:${emails.office}`]] },
+  { key: "s", tab: "Спецтехніка", who: "Оренда спецтехніки", phone: phones.machines, more: [] },
+];
+---
+<Section id="kontakty" class="ask on-dark" rec="R-007" labelledby="ask-t">
+  <div class="container">
+    <h2 id="ask-t">Що вас цікавить?</h2>
+    <div class="ask__grid">
+      <div class="ask__tabs" role="tablist" aria-label="Тема звернення" data-tabs="ask">
+        {ways.map((w, i) => <button type="button" role="tab" id={`a-${w.key}`} aria-controls={`p-${w.key}`} data-key={w.key} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{w.tab}</button>)}
+      </div>
+      <div class="ask__panels">
+        {ways.map((w, i) => (
+          <div class:list={["way", i === 0 && "is-on"]} id={`p-${w.key}`} data-way={w.key} role="tabpanel" aria-labelledby={`a-${w.key}`}>
+            <p>{w.who}</p>
+            <a class="way__phone" href={`tel:${w.phone.tel}`}>{w.phone.text}</a>
+            {w.more.length > 0 && <ul>{w.more.map(([l, v, h]) => <li><span>{l}</span> <a class="link" href={h}>{v}</a></li>)}</ul>}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="visit">
+      <div>
+        <h3>Офіс</h3>
+        <address>Львів, вул.&nbsp;Виговського,&nbsp;29б</address>
+        <a class="link" href={mapUrl} target="_blank" rel="noopener">Відкрити на карті</a>
+      </div>
+      <div>
+        <h3>Графік</h3>
+        <dl>
+          <div><dt>Пн–Пт</dt><dd>09:00–18:00</dd></div>
+          <div><dt>Сб</dt><dd>10:00–15:00</dd></div>
+          <div><dt>Нд</dt><dd>вихідний</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Написати</h3>
+        <a class="link" href={`mailto:${emails.office}`}>{emails.office}</a>
+        <FutureLink note="Онлайн-заявка з'явиться в повній версії сайту">Онлайн-заявка</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>

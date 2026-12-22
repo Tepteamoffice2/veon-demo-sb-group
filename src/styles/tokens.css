@@ -1,0 +1,50 @@
+/* Hallmark · shape: cross-section, one descent from roof to gravel · genre: editorial · theme: custom · job: buy · idea: "Від даху до гравію — сторінка як розріз ділянки" · vibe: "денне світло, прямі кути, спуск рівнями"
+ * paper: #F3F5F8 · accent: #F5B81F · display: Geologica · body: Golos Text · hero: full-bleed render, headline in the sky, actions on three descending steps · nav: six anchors over the sky and a labelled office phone, no button · footer: the floor of the dark contacts layer · imagery: client renders and photos · signature: the steps cut into the render and the floor switcher stacked like the house
+ * axes: light/geometric-sans/amber · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, checked at eight widths and corrected from screenshots */
+/* Hallmark · waive 39b · house call button 64px and address rows 101px, set in concept.md · the call about a house is the page action and holds a phone number on phones; address rows are index lines, not buttons */
+/* Yellow surface of #spetstekhnika is declared on purpose: the brand gold becomes the colour of the machinery. */
+:root {
+  --color-bg: #F3F5F8;
+  --color-text: #123A2C;
+  --color-accent: #F5B81F;
+  --color-accent-ink: var(--color-text);
+  --color-sky: #C5D2E5;
+  --color-concrete: #D5DAD9;
+  --color-muted: #42574F;
+  --color-muted-on-dark: #B9CBC3;
+  --color-control: #6F837B;
+  --color-accent-hover: color-mix(in oklab, var(--color-accent) 94%, var(--color-text));
+  --color-rule: color-mix(in oklab, var(--color-text) 22%, transparent);
+  --color-rule-on-dark: color-mix(in oklab, var(--color-bg) 24%, transparent);
+  --color-focus: var(--color-text);
+
+  --font-display: "Geologica Variable", "Geologica", system-ui, sans-serif;
+  --font-body: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+
+  --text-hero: clamp(1.8rem, 9.3vw, 2.375rem);
+  --text-title: clamp(1.875rem, 1.2rem + 2.9vw, 3.75rem);
+  --text-index: clamp(1.375rem, 1.05rem + 1.4vw, 2.375rem);
+  --text-large: clamp(1.5rem, 1.35rem + 0.6vw, 2rem);
+  --text-medium: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+  --text-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);
+  --text-small: 0.9375rem;
+  --text-count: clamp(4.5rem, 3rem + 5vw, 8rem);
+  --text-phone: clamp(2.1rem, 10.6vw, 9.375rem);
+  --text-contact: clamp(1.95rem, 1rem + 4vw, 5rem);
+
+  --radius: 0;
+  --gutter: 20px;
+  --container: 1440px;
+  --section: clamp(4.5rem, 2.6rem + 7.6vw, 9rem);
+  --ledge: 24px;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-press: 160ms;
+  --dur-plan: 450ms;
+  --dur-window: 400ms;
+  --dur-steps: 600ms;
+}
+@media (min-width: 640px) { :root { --gutter: 32px; --text-hero: clamp(3.25rem, 6.4vw, 5.75rem); } }
+@media (min-width: 1120px) { :root { --gutter: 48px; --ledge: 112px; } }

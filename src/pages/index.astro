@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/home/Header.astro";
+import Hero from "../components/home/Hero.astro";
+import Budynky from "../components/home/Budynky.astro";
+import Obiekty from "../components/home/Obiekty.astro";
+import Posluhy from "../components/home/Posluhy.astro";
+import Spetstekhnika from "../components/home/Spetstekhnika.astro";
+import Kompaniia from "../components/home/Kompaniia.astro";
+import Kontakty from "../components/home/Kontakty.astro";
+import Footer from "../components/home/Footer.astro";
+import { phones, emails, socials } from "../data";
+
+const point = (p: { tel: string }, name: string) => ({ "@type": "ContactPoint", telephone: p.tel, name, contactType: name, areaServed: "UA", availableLanguage: "uk" });
+const org = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "SB Group",
+  email: emails.office,
+  telephone: phones.office.tel,
+  address: { "@type": "PostalAddress", streetAddress: "вул. Виговського, 29б", addressLocality: "Львів", addressCountry: "UA" },
+  contactPoint: [point(phones.house, "Відділ продажу Blooming Garden"), point(phones.sales, "Відділ продажу"), point(phones.machines, "Оренда спецтехніки")],
+  sameAs: socials.map(([, url]) => url),
+};
+---
+<Base lang="uk" title="Котеджі під Львовом: Поршна і Малечковичі | SB Group" description="Котеджі Blooming Garden від SB Group: 17 у Поршні по 116 м² та 6 у Малечковичах, 165–255 м². Також генпідряд і оренда спецтехніки.">
+  <script slot="head" is:inline type="application/ld+json" data-rec="R-104" set:html={JSON.stringify(org)} />
+  <Header slot="header" />
+  <Hero />
+  <Budynky />
+  <Obiekty />
+  <Posluhy />
+  <Spetstekhnika />
+  <Kompaniia />
+  <Kontakty />
+  <Footer slot="footer" />
+</Base>
